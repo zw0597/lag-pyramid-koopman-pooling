@@ -1,0 +1,67 @@
+{"data": "ntu60", "split": "xsub", "stream": "j", "head": "mkp", "kw": "{\"stages\":[9]}", "tag": "spatial", "epochs": 65, "bs": 64, "lr": 0.1, "wd": 0.0004, "steps": "35,55", "warm": 5, "T": 64, "ls": 0.0, "seed": 1, "workers": 0, "amp": "none", "compile": 1, "bench": 0, "subset": 1.0, "repeat": 1, "tk": 1, "eval_every": 5} params 1818992
+ep 0 loss 3.4468 train_acc 0.1480 lr 0.01999 4516s
+ep 1 loss 2.1510 train_acc 0.3739 lr 0.03999 1898s
+ep 2 loss 1.5711 train_acc 0.5284 lr 0.05999 5644s
+ep 3 loss 1.3391 train_acc 0.5960 lr 0.07999 6696s
+ep 4 loss 1.2079 train_acc 0.6316 lr 0.09999 6018s test 0.6588 best 0.6588
+ep 5 loss 1.0936 train_acc 0.6682 lr 0.1 4446s
+ep 6 loss 1.0115 train_acc 0.6912 lr 0.1 2241s
+ep 7 loss 0.9492 train_acc 0.7098 lr 0.1 2302s
+ep 8 loss 0.9106 train_acc 0.7208 lr 0.1 4696s
+ep 9 loss 0.8798 train_acc 0.7290 lr 0.1 6788s test 0.7451 best 0.7451
+ep 10 loss 0.8472 train_acc 0.7417 lr 0.1 5797s
+ep 11 loss 0.8285 train_acc 0.7454 lr 0.1 4063s
+ep 12 loss 0.8118 train_acc 0.7523 lr 0.1 2321s
+ep 13 loss 0.7876 train_acc 0.7602 lr 0.1 1885s
+ep 14 loss 0.7696 train_acc 0.7639 lr 0.1 1885s test 0.7283 best 0.7451
+ep 15 loss 0.7589 train_acc 0.7700 lr 0.1 7638s
+ep 16 loss 0.7491 train_acc 0.7700 lr 0.1 2847s
+ep 17 loss 0.7315 train_acc 0.7766 lr 0.1 1890s
+ep 18 loss 0.7299 train_acc 0.7751 lr 0.1 1945s
+ep 19 loss 0.7239 train_acc 0.7786 lr 0.1 2551s test 0.7564 best 0.7564
+ep 20 loss 0.7182 train_acc 0.7773 lr 0.1 2033s
+ep 21 loss 0.7080 train_acc 0.7837 lr 0.1 1905s
+ep 22 loss 0.7042 train_acc 0.7843 lr 0.1 2127s
+ep 23 loss 0.6958 train_acc 0.7855 lr 0.1 4942s
+ep 24 loss 0.6871 train_acc 0.7875 lr 0.1 4265s test 0.7874 best 0.7874
+ep 25 loss 0.6858 train_acc 0.7903 lr 0.1 2084s
+ep 26 loss 0.6787 train_acc 0.7897 lr 0.1 2225s
+ep 27 loss 0.6769 train_acc 0.7897 lr 0.1 1460s
+ep 28 loss 0.6694 train_acc 0.7931 lr 0.1 1373s
+ep 29 loss 0.6727 train_acc 0.7907 lr 0.1 1440s test 0.7693 best 0.7874
+ep 30 loss 0.6636 train_acc 0.7931 lr 0.1 1532s
+ep 31 loss 0.6665 train_acc 0.7935 lr 0.1 1349s
+ep 32 loss 0.6614 train_acc 0.7966 lr 0.1 1362s
+ep 33 loss 0.6561 train_acc 0.7975 lr 0.1 1435s
+ep 34 loss 0.6531 train_acc 0.7984 lr 0.1 2334s test 0.7544 best 0.7874
+ep 35 loss 0.4404 train_acc 0.8656 lr 0.01 6353s
+ep 36 loss 0.3788 train_acc 0.8838 lr 0.01 1491s
+ep 37 loss 0.3488 train_acc 0.8929 lr 0.01 1538s
+ep 38 loss 0.3344 train_acc 0.8973 lr 0.01 1523s
+ep 39 loss 0.3145 train_acc 0.9031 lr 0.01 2056s test 0.8422 best 0.8422
+ep 40 loss 0.3017 train_acc 0.9063 lr 0.01 1578s
+ep 41 loss 0.2923 train_acc 0.9095 lr 0.01 1580s
+ep 42 loss 0.2810 train_acc 0.9135 lr 0.01 1559s
+ep 43 loss 0.2723 train_acc 0.9170 lr 0.01 1426s
+ep 44 loss 0.2647 train_acc 0.9184 lr 0.01 1352s test 0.8424 best 0.8424
+ep 45 loss 0.2595 train_acc 0.9214 lr 0.01 1334s
+ep 46 loss 0.2460 train_acc 0.9262 lr 0.01 1301s
+ep 47 loss 0.2435 train_acc 0.9246 lr 0.01 737s
+ep 48 loss 0.2446 train_acc 0.9238 lr 0.01 670s
+ep 49 loss 0.2422 train_acc 0.9250 lr 0.01 658s test 0.8346 best 0.8424
+ep 50 loss 0.2367 train_acc 0.9271 lr 0.01 653s
+ep 51 loss 0.2309 train_acc 0.9296 lr 0.01 645s
+ep 52 loss 0.2290 train_acc 0.9300 lr 0.01 643s
+ep 53 loss 0.2240 train_acc 0.9318 lr 0.01 642s
+ep 54 loss 0.2237 train_acc 0.9312 lr 0.01 641s test 0.8396 best 0.8424
+ep 55 loss 0.1639 train_acc 0.9534 lr 0.001 596s test 0.8498 best 0.8498
+ep 56 loss 0.1399 train_acc 0.9619 lr 0.001 585s test 0.8510 best 0.8510
+ep 57 loss 0.1319 train_acc 0.9645 lr 0.001 581s test 0.8502 best 0.8510
+ep 58 loss 0.1245 train_acc 0.9674 lr 0.001 582s test 0.8495 best 0.8510
+ep 59 loss 0.1186 train_acc 0.9694 lr 0.001 583s test 0.8518 best 0.8518
+ep 60 loss 0.1135 train_acc 0.9712 lr 0.001 576s test 0.8507 best 0.8518
+ep 61 loss 0.1106 train_acc 0.9715 lr 0.001 582s test 0.8521 best 0.8521
+ep 62 loss 0.1084 train_acc 0.9728 lr 0.001 582s test 0.8490 best 0.8521
+ep 63 loss 0.1020 train_acc 0.9746 lr 0.001 583s test 0.8519 best 0.8521
+ep 64 loss 0.1016 train_acc 0.9749 lr 0.001 582s test 0.8491 best 0.8521
+FINAL 0.8491 best 0.8521 40.93h

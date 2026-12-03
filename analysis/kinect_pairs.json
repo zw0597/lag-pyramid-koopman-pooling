@@ -1,0 +1,37 @@
+{
+ "repro:psgcn+gap": {
+  "florence:5-6": 0.0,
+  "utk:1-2": 0.0,
+  "utk:6-7": 0.0
+ },
+ "repro:psgcn+gapmlp": {
+  "florence:5-6": 0.0,
+  "utk:1-2": 0.0,
+  "utk:6-7": 0.0
+ },
+ "v2:psgcn+lkp": {
+  "florence:5-6": 0.0,
+  "utk:1-2": 0.0,
+  "utk:6-7": 0.0
+ },
+ "repro:pgcn+gap": {
+  "florence:5-6": 0.0,
+  "utk:1-2": 0.0,
+  "utk:6-7": 0.0
+ },
+ "repro:pgcn+gapmlp": {
+  "florence:5-6": 0.0,
+  "utk:1-2": 0.0,
+  "utk:6-7": 0.0
+ },
+ "repro:pgcn+tf": {
+  "florence:5-6": 0.0,
+  "utk:1-2": 0.0,
+  "utk:6-7": 0.0
+ },
+ "v2:pgcn+lkp": {
+  "florence:5-6": 0.0,
+  "utk:1-2": 0.0,
+  "utk:6-7": 0.0
+ }
+}

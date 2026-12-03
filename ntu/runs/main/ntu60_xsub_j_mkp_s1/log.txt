@@ -1,0 +1,5 @@
+{"data": "ntu60", "split": "xsub", "stream": "j", "head": "mkp", "kw": "{\"stages\":[9],\"sg\":0.1}", "tag": "main", "epochs": 65, "bs": 64, "lr": 0.1, "wd": 0.0004, "steps": "35,55", "warm": 5, "T": 64, "ls": 0.0, "seed": 1, "workers": 8, "amp": "none", "compile": 1, "bench": 0, "subset": 1.0, "repeat": 1, "eval_every": 5} params 1950064
+ep 0 loss 3.1060 train_acc 0.2240 lr 0.01999 1154s
+ep 1 loss 1.7158 train_acc 0.4981 lr 0.03999 2855s
+{"data": "ntu60", "split": "xsub", "stream": "j", "head": "mkp", "kw": "{\"stages\":[9],\"sg\":0.1}", "tag": "main", "epochs": 65, "bs": 64, "lr": 0.1, "wd": 0.0004, "steps": "35,55", "warm": 5, "T": 64, "ls": 0.0, "seed": 1, "workers": 4, "amp": "none", "compile": 1, "bench": 0, "subset": 1.0, "repeat": 1, "eval_every": 5} params 1950064
+RESUME from epoch 2

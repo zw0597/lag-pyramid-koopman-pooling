@@ -1,0 +1,79 @@
+{"data": "ntu120", "split": "xsub", "stream": "j", "head": "gap", "kw": "{}", "tag": "spatial", "epochs": 65, "bs": 64, "lr": 0.1, "wd": 0.0004, "steps": "35,55", "warm": 5, "T": 64, "ls": 0.0, "seed": 1, "workers": 0, "amp": "none", "compile": 1, "bench": 0, "subset": 1.0, "repeat": 1, "tk": 1, "eval_every": 5} params 1331020
+ep 0 loss 4.1019 train_acc 0.0947 lr 0.02 2712s
+ep 1 loss 2.8374 train_acc 0.2538 lr 0.04 2645s
+ep 2 loss 2.2948 train_acc 0.3624 lr 0.06 2664s
+ep 3 loss 1.9838 train_acc 0.4378 lr 0.08 3992s
+ep 4 loss 1.8260 train_acc 0.4796 lr 0.1 1267s test 0.3872 best 0.3872
+ep 5 loss 1.6678 train_acc 0.5216 lr 0.1 9047s
+ep 6 loss 1.5486 train_acc 0.5538 lr 0.1 3141s
+{"data": "ntu120", "split": "xsub", "stream": "j", "head": "gap", "kw": "{}", "tag": "spatial", "epochs": 65, "bs": 64, "lr": 0.1, "wd": 0.0004, "steps": "35,55", "warm": 5, "T": 64, "ls": 0.0, "seed": 1, "workers": 0, "amp": "none", "compile": 1, "bench": 0, "subset": 1.0, "repeat": 1, "tk": 1, "eval_every": 5} params 1331020
+RESUME from epoch 7
+{"data": "ntu120", "split": "xsub", "stream": "j", "head": "gap", "kw": "{}", "tag": "spatial", "epochs": 65, "bs": 64, "lr": 0.1, "wd": 0.0004, "steps": "35,55", "warm": 5, "T": 64, "ls": 0.0, "seed": 1, "workers": 0, "amp": "none", "compile": 1, "bench": 0, "subset": 1.0, "repeat": 1, "tk": 1, "eval_every": 5} params 1331020
+RESUME from epoch 7
+ep 7 loss 1.4615 train_acc 0.5754 lr 0.1 4751s
+ep 8 loss 1.3976 train_acc 0.5965 lr 0.1 5155s
+{"data": "ntu120", "split": "xsub", "stream": "j", "head": "gap", "kw": "{}", "tag": "spatial", "epochs": 65, "bs": 64, "lr": 0.1, "wd": 0.0004, "steps": "35,55", "warm": 5, "T": 64, "ls": 0.0, "seed": 1, "workers": 0, "amp": "none", "compile": 1, "bench": 0, "subset": 1.0, "repeat": 1, "tk": 1, "eval_every": 5} params 1331020
+RESUME from epoch 9
+{"data": "ntu120", "split": "xsub", "stream": "j", "head": "gap", "kw": "{}", "tag": "spatial", "epochs": 65, "bs": 64, "lr": 0.1, "wd": 0.0004, "steps": "35,55", "warm": 5, "T": 64, "ls": 0.0, "seed": 1, "workers": 0, "amp": "none", "compile": 1, "bench": 0, "subset": 1.0, "repeat": 1, "tk": 1, "eval_every": 5} params 1331020
+RESUME from epoch 9
+ep 9 loss 1.3592 train_acc 0.6054 lr 0.1 4858s test 0.5418 best 0.5418
+ep 10 loss 1.3177 train_acc 0.6158 lr 0.1 5304s
+ep 11 loss 1.2863 train_acc 0.6256 lr 0.1 1864s
+ep 12 loss 1.2650 train_acc 0.6322 lr 0.1 3685s
+ep 13 loss 1.2448 train_acc 0.6353 lr 0.1 3420s
+ep 14 loss 1.2273 train_acc 0.6393 lr 0.1 3396s test 0.5474 best 0.5474
+ep 15 loss 1.2158 train_acc 0.6436 lr 0.1 3409s
+ep 16 loss 1.1979 train_acc 0.6499 lr 0.1 3397s
+ep 17 loss 1.1924 train_acc 0.6493 lr 0.1 3379s
+ep 18 loss 1.1840 train_acc 0.6526 lr 0.1 3384s
+ep 19 loss 1.1705 train_acc 0.6534 lr 0.1 3395s test 0.5687 best 0.5687
+ep 20 loss 1.1568 train_acc 0.6586 lr 0.1 3405s
+ep 21 loss 1.1541 train_acc 0.6606 lr 0.1 3583s
+ep 22 loss 1.1513 train_acc 0.6602 lr 0.1 3876s
+ep 23 loss 1.1409 train_acc 0.6642 lr 0.1 3729s
+ep 24 loss 1.1370 train_acc 0.6648 lr 0.1 6128s test 0.5368 best 0.5687
+ep 25 loss 1.1392 train_acc 0.6643 lr 0.1 3760s
+ep 26 loss 1.1308 train_acc 0.6679 lr 0.1 3929s
+ep 27 loss 1.1275 train_acc 0.6678 lr 0.1 5025s
+ep 28 loss 1.1228 train_acc 0.6673 lr 0.1 4837s
+{"data": "ntu120", "split": "xsub", "stream": "j", "head": "gap", "kw": "{}", "tag": "spatial", "epochs": 65, "bs": 64, "lr": 0.1, "wd": 0.0004, "steps": "35,55", "warm": 5, "T": 64, "ls": 0.0, "seed": 1, "workers": 0, "amp": "none", "compile": 1, "bench": 0, "subset": 1.0, "repeat": 1, "tk": 1, "eval_every": 5} params 1331020
+RESUME from epoch 29
+{"data": "ntu120", "split": "xsub", "stream": "j", "head": "gap", "kw": "{}", "tag": "spatial", "epochs": 65, "bs": 64, "lr": 0.1, "wd": 0.0004, "steps": "35,55", "warm": 5, "T": 64, "ls": 0.0, "seed": 1, "workers": 0, "amp": "none", "compile": 1, "bench": 0, "subset": 1.0, "repeat": 1, "tk": 1, "eval_every": 5} params 1331020
+RESUME from epoch 29
+ep 29 loss 1.1242 train_acc 0.6677 lr 0.1 4637s test 0.5834 best 0.5834
+ep 30 loss 1.1030 train_acc 0.6737 lr 0.1 4564s
+ep 31 loss 1.1075 train_acc 0.6716 lr 0.1 4756s
+ep 32 loss 1.0989 train_acc 0.6738 lr 0.1 5033s
+ep 33 loss 1.0972 train_acc 0.6745 lr 0.1 5055s
+ep 34 loss 1.0963 train_acc 0.6742 lr 0.1 4704s test 0.6217 best 0.6217
+ep 35 loss 0.7305 train_acc 0.7806 lr 0.01 5025s
+ep 36 loss 0.6366 train_acc 0.8082 lr 0.01 5022s
+ep 37 loss 0.5877 train_acc 0.8208 lr 0.01 7946s
+ep 38 loss 0.5612 train_acc 0.8280 lr 0.01 5435s
+ep 39 loss 0.5380 train_acc 0.8350 lr 0.01 5468s test 0.7418 best 0.7418
+ep 40 loss 0.5172 train_acc 0.8425 lr 0.01 5284s
+ep 41 loss 0.5015 train_acc 0.8462 lr 0.01 4244s
+ep 42 loss 0.4887 train_acc 0.8492 lr 0.01 3871s
+ep 43 loss 0.4774 train_acc 0.8535 lr 0.01 3017s
+ep 44 loss 0.4631 train_acc 0.8565 lr 0.01 4174s test 0.7354 best 0.7418
+ep 45 loss 0.4589 train_acc 0.8586 lr 0.01 3865s
+ep 46 loss 0.4570 train_acc 0.8576 lr 0.01 3339s
+ep 47 loss 0.4482 train_acc 0.8618 lr 0.01 4667s
+ep 48 loss 0.4426 train_acc 0.8630 lr 0.01 3090s
+ep 49 loss 0.4363 train_acc 0.8630 lr 0.01 3571s test 0.7296 best 0.7418
+ep 50 loss 0.4341 train_acc 0.8653 lr 0.01 3089s
+ep 51 loss 0.4291 train_acc 0.8659 lr 0.01 2044s
+ep 52 loss 0.4235 train_acc 0.8680 lr 0.01 1682s
+ep 53 loss 0.4194 train_acc 0.8693 lr 0.01 1683s
+ep 54 loss 0.4127 train_acc 0.8703 lr 0.01 1710s test 0.7231 best 0.7418
+ep 55 loss 0.2771 train_acc 0.9197 lr 0.001 1675s test 0.7500 best 0.7500
+ep 56 loss 0.2326 train_acc 0.9353 lr 0.001 1672s test 0.7542 best 0.7542
+ep 57 loss 0.2136 train_acc 0.9410 lr 0.001 1678s test 0.7559 best 0.7559
+ep 58 loss 0.2014 train_acc 0.9451 lr 0.001 1671s test 0.7539 best 0.7559
+ep 59 loss 0.1919 train_acc 0.9478 lr 0.001 1716s test 0.7521 best 0.7559
+ep 60 loss 0.1825 train_acc 0.9506 lr 0.001 1669s test 0.7547 best 0.7559
+ep 61 loss 0.1750 train_acc 0.9539 lr 0.001 1669s test 0.7516 best 0.7559
+ep 62 loss 0.1725 train_acc 0.9532 lr 0.001 1719s test 0.7544 best 0.7559
+ep 63 loss 0.1645 train_acc 0.9568 lr 0.001 4202s test 0.7507 best 0.7559
+ep 64 loss 0.1601 train_acc 0.9588 lr 0.001 2200s test 0.7535 best 0.7559
+FINAL 0.7535 best 0.7559 69.92h

@@ -1,0 +1,1 @@
+{"data": "ntu120", "split": "xset", "stream": "j", "head": "gap", "kw": "{}", "tag": "main", "epochs": 65, "bs": 64, "lr": 0.1, "wd": 0.0004, "steps": "35,55", "warm": 5, "T": 64, "ls": 0.0, "seed": 1, "workers": 0, "amp": "none", "compile": 1, "bench": 0, "subset": 1.0, "repeat": 1, "tk": 5, "eval_every": 5} params 1462092

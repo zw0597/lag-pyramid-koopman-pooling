@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+data/
+kinect/data/
+kinect/results/models/
+ntu/runs/**/ckpt.pt
+ntu/runs/**/model.pt
+ntu/runs/**/logits.npy
+ntu/runs/**/labels.npy
+kinect/figs/*.pdf
+kinect/figs/*.png

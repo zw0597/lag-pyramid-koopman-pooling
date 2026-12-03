@@ -1,0 +1,81 @@
+# Lag-pyramid Koopman Pooling (LKP)
+
+Code, configurations and per-run results for the manuscript
+**"Lag-pyramid Koopman pooling: tempo-invariant temporal modelling for lightweight skeleton-based action recognition"**
+(submitted to *Pattern Recognition*).
+
+LKP replaces global average pooling (GAP) at the end of a skeleton encoder. It projects the frame features onto
+several learned latent subspaces, estimates affine Koopman operators in closed form (ridge regression) on a geometric
+pyramid of lags, and pools them with a network shared along the logarithmic lag axis. A change of tempo becomes a
+shift along that axis, so the descriptor is order-aware, independent of the sequence length and tempo-invariant on the
+pyramid grid.
+
+## Layout
+
+| Path | Content |
+|---|---|
+| `kinect/lkp.py` | LKP head (`KoopmanPyramid`), encoders (PGCN / PSGCN), baseline heads and backbones, training loop |
+| `kinect/core.py`, `data.py`, `build_data.py` | skeleton normalisation, augmentation, MSR Action3D / Florence3D / UTKinect-Action3D loaders |
+| `kinect/exp.py`, `synth.py`, `robust.py`, `analysis.py` | Kinect experiments, controlled study, robustness tests, operator analysis |
+| `kinect/summarize.py`, `tables.py`, `fig*.py` | result tables and figures of the paper |
+| `ntu/models.py` | CTR-GCN re-implementation with the LKP head (`--head mkp`), GAP-MLP control, spatial-only variant (`--tk 1`) |
+| `ntu/train.py`, `ntu_data.py` | NTU RGB+D 60/120 and NW-UCLA training (original CTR-GCN recipe, last-epoch accuracy) |
+| `ntu/final_stats.py`, `ntu_analysis.py`, `robust_eval.py` | McNemar tests, class-level / reversal-pair analysis, robustness |
+| `scripts/run_kinect.sh`, `scripts/run_ntu.sh` | every command used for the reported runs |
+| `kinect/results/`, `ntu/runs/*/*/{final.json,log.txt}`, `analysis/` | per-run predictions and summaries behind every table and figure |
+
+Trained models (`ntu_models.tar.gz`, `kinect_models.tar.gz`) and NTU test logits (`ntu_logits.tar.gz`) are attached to
+the GitHub release. Extract the NTU archives inside `ntu/runs/` and the Kinect archive inside `kinect/results/`.
+
+## Data
+
+All datasets are public and are not redistributed here.
+
+* **NTU RGB+D 60 / 120**: PYSKL 3D annotations `ntu60_3danno.pkl` and `ntu120_3danno.pkl`
+  (https://download.openmmlab.com/mmaction/pyskl/data/nturgbd/) → `data/ntu/`. The first run caches a normalised array
+  and an index file next to them.
+* **NW-UCLA**: the `all_sqe` release distributed with CTR-GCN → `data/ucla/all_sqe/`.
+* **MSR Action3D, Florence3D, UTKinect-Action3D**: the release of Vemulapalli et al. (CVPR 2014,
+  `CV_Action_Recognition_2015/data/*/skeletal_data.mat` and `tr_te_splits.mat`) →
+  `data/raw/CV_Action_Recognition_2015-master/data/`. `kinect/build_data.py` converts it (the release is z-up).
+
+## Environment
+
+Python 3.11, PyTorch 2.x. Experiments were run on an Apple M5 Max (MPS backend for CTR-GCN, CPU with two threads per
+run for the Kinect benchmarks). `pip install -r requirements.txt`.
+
+## Reproducing the results
+
+```bash
+cd kinect && bash ../scripts/run_kinect.sh     # Tables 2, 4, 5, Figs. 2-4, 7 (Kinect + controlled study)
+cd ntu    && bash ../scripts/run_ntu.sh        # Table 3, Fig. 5, McNemar tests
+```
+
+Main CTR-GCN results (joint stream, accuracy of the last epoch, %; run folders under `ntu/runs/`):
+
+| Model | NTU-60 X-Sub | NTU-60 X-View | NTU-120 X-Sub | NW-UCLA |
+|---|---|---|---|---|
+| CTR-GCN (GAP) | 89.21 | – | 83.83 | 92.17 ± 0.44 |
+| CTR-GCN + LKP | 89.45 | – | – | 92.53 ± 0.20 |
+| CTR-GCN-S (GAP) | 83.39 ± 0.03 | 91.61 | 75.35 | – |
+| CTR-GCN-S + GAP-MLP | 83.36 | – | 76.33 | – |
+| CTR-GCN-S + LKP | 85.00 ± 0.09 | 92.57 | 77.50 | – |
+
+`ntu/runs/main`, `mainv5` and `spatial` hold the NTU runs; `ucla5` (GAP) and `ucla5v5` (LKP, residual fusion) the
+NW-UCLA runs of the table. NW-UCLA was the development benchmark for the CTR-GCN configuration; the exploratory
+single-seed variants are kept for completeness (`ucla5/ucla_v3_j_mkp_s1`: concatenation with β = 0.1;
+`ucla5v1`: residual with β = 0.1; `ucla5v3`: two attachment stages; `ucla5v6`: concatenation).
+
+## Using the head
+
+```python
+from lkp import KoopmanPyramid         # kinect/lkp.py: light encoders (PGCN / PSGCN)
+from models import KoopmanPool         # ntu/models.py: CTR-GCN version
+```
+
+See `ntu/models.py` for attaching it to CTR-GCN (concatenation for light encoders, zero-initialised residual branch
+for full backbones).
+
+## License
+
+MIT.

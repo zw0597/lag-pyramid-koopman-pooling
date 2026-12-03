@@ -1,0 +1,67 @@
+{"data": "ntu60", "split": "xsub", "stream": "j", "head": "mkp", "kw": "{\"stages\":[9]}", "tag": "spatial", "epochs": 65, "bs": 64, "lr": 0.1, "wd": 0.0004, "steps": "35,55", "warm": 5, "T": 64, "ls": 0.0, "seed": 2, "workers": 0, "amp": "none", "compile": 1, "bench": 0, "subset": 1.0, "repeat": 1, "tk": 1, "eval_every": 5} params 1818992
+ep 0 loss 3.4194 train_acc 0.1481 lr 0.01999 4051s
+ep 1 loss 2.1052 train_acc 0.3875 lr 0.03999 1811s
+ep 2 loss 1.5638 train_acc 0.5327 lr 0.05999 1824s
+ep 3 loss 1.3220 train_acc 0.6022 lr 0.07999 1832s
+ep 4 loss 1.1914 train_acc 0.6386 lr 0.09999 1842s test 0.6371 best 0.6371
+ep 5 loss 1.0893 train_acc 0.6705 lr 0.1 1836s
+ep 6 loss 0.9995 train_acc 0.6937 lr 0.1 1838s
+ep 7 loss 0.9451 train_acc 0.7117 lr 0.1 1833s
+ep 8 loss 0.9139 train_acc 0.7207 lr 0.1 1848s
+ep 9 loss 0.8733 train_acc 0.7330 lr 0.1 3250s test 0.6957 best 0.6957
+ep 10 loss 0.8500 train_acc 0.7389 lr 0.1 6335s
+ep 11 loss 0.8289 train_acc 0.7469 lr 0.1 5465s
+ep 12 loss 0.7962 train_acc 0.7578 lr 0.1 18655s
+ep 13 loss 0.7877 train_acc 0.7587 lr 0.1 5805s
+ep 14 loss 0.7654 train_acc 0.7655 lr 0.1 5035s test 0.7516 best 0.7516
+ep 15 loss 0.7553 train_acc 0.7682 lr 0.1 1892s
+ep 16 loss 0.7518 train_acc 0.7670 lr 0.1 1894s
+ep 17 loss 0.7262 train_acc 0.7758 lr 0.1 1899s
+ep 18 loss 0.7248 train_acc 0.7762 lr 0.1 1884s
+ep 19 loss 0.7133 train_acc 0.7795 lr 0.1 1891s test 0.6464 best 0.7516
+ep 20 loss 0.7112 train_acc 0.7795 lr 0.1 1896s
+ep 21 loss 0.6970 train_acc 0.7856 lr 0.1 1887s
+ep 22 loss 0.6940 train_acc 0.7870 lr 0.1 1905s
+ep 23 loss 0.6899 train_acc 0.7863 lr 0.1 1889s
+ep 24 loss 0.6770 train_acc 0.7907 lr 0.1 1899s test 0.7421 best 0.7516
+ep 25 loss 0.6688 train_acc 0.7936 lr 0.1 1883s
+ep 26 loss 0.6702 train_acc 0.7935 lr 0.1 1825s
+ep 27 loss 0.6639 train_acc 0.7969 lr 0.1 1501s
+ep 28 loss 0.6620 train_acc 0.7940 lr 0.1 3328s
+ep 29 loss 0.6505 train_acc 0.7980 lr 0.1 811s test 0.7609 best 0.7609
+ep 30 loss 0.6596 train_acc 0.7950 lr 0.1 814s
+ep 31 loss 0.6491 train_acc 0.7981 lr 0.1 969s
+ep 32 loss 0.6396 train_acc 0.8026 lr 0.1 1459s
+ep 33 loss 0.6361 train_acc 0.8033 lr 0.1 1424s
+ep 34 loss 0.6413 train_acc 0.8008 lr 0.1 1328s test 0.7620 best 0.7620
+ep 35 loss 0.4361 train_acc 0.8679 lr 0.01 1859s
+ep 36 loss 0.3656 train_acc 0.8876 lr 0.01 1854s
+ep 37 loss 0.3401 train_acc 0.8956 lr 0.01 1917s
+ep 38 loss 0.3218 train_acc 0.9014 lr 0.01 1857s
+ep 39 loss 0.3035 train_acc 0.9064 lr 0.01 1874s test 0.8467 best 0.8467
+ep 40 loss 0.2908 train_acc 0.9118 lr 0.01 1897s
+ep 41 loss 0.2799 train_acc 0.9137 lr 0.01 1902s
+ep 42 loss 0.2709 train_acc 0.9178 lr 0.01 1872s
+ep 43 loss 0.2627 train_acc 0.9189 lr 0.01 1839s
+ep 44 loss 0.2526 train_acc 0.9218 lr 0.01 1865s test 0.8407 best 0.8467
+ep 45 loss 0.2466 train_acc 0.9237 lr 0.01 1854s
+ep 46 loss 0.2415 train_acc 0.9265 lr 0.01 1878s
+ep 47 loss 0.2304 train_acc 0.9292 lr 0.01 1905s
+ep 48 loss 0.2261 train_acc 0.9311 lr 0.01 1918s
+ep 49 loss 0.2229 train_acc 0.9321 lr 0.01 1935s test 0.8413 best 0.8467
+ep 50 loss 0.2246 train_acc 0.9314 lr 0.01 1928s
+ep 51 loss 0.2135 train_acc 0.9348 lr 0.01 1921s
+ep 52 loss 0.2147 train_acc 0.9355 lr 0.01 1885s
+ep 53 loss 0.2086 train_acc 0.9355 lr 0.01 1397s
+ep 54 loss 0.2132 train_acc 0.9346 lr 0.01 585s test 0.8408 best 0.8467
+ep 55 loss 0.1523 train_acc 0.9576 lr 0.001 593s test 0.8502 best 0.8502
+ep 56 loss 0.1315 train_acc 0.9650 lr 0.001 602s test 0.8514 best 0.8514
+ep 57 loss 0.1225 train_acc 0.9678 lr 0.001 600s test 0.8544 best 0.8544
+ep 58 loss 0.1139 train_acc 0.9714 lr 0.001 586s test 0.8522 best 0.8544
+ep 59 loss 0.1092 train_acc 0.9714 lr 0.001 582s test 0.8521 best 0.8544
+ep 60 loss 0.1054 train_acc 0.9740 lr 0.001 581s test 0.8526 best 0.8544
+ep 61 loss 0.1011 train_acc 0.9741 lr 0.001 578s test 0.8519 best 0.8544
+ep 62 loss 0.0987 train_acc 0.9757 lr 0.001 575s test 0.8515 best 0.8544
+ep 63 loss 0.0952 train_acc 0.9766 lr 0.001 582s test 0.8526 best 0.8544
+ep 64 loss 0.0931 train_acc 0.9769 lr 0.001 590s test 0.8509 best 0.8544
+FINAL 0.8509 best 0.8544 39.34h
