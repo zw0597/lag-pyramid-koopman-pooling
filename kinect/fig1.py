@@ -105,9 +105,9 @@ err = np.linalg.norm(K[k + 2] - np.concatenate([comp, A1 @ b1 + b1], 1)) / np.li
 fig.text(0.765, 0.19, 'semigroup law $\\widehat{\\mathbf{K}}_{2\\tau}\\approx\\widehat{\\mathbf{K}}_{\\tau}\\circ\\widehat{\\mathbf{K}}_{\\tau}$, '
          f'rel. error {err:.2f}\n(optional prior $\\mathcal{{L}}_{{\\mathrm{{sg}}}}$; diagnostic, $\\beta$=0 default)', ha='center', va='top', fontsize=6.5)
 fig.text(0.56, 0.47, '(d)', fontsize=8, fontweight='bold', va='top')
-# arrows between panels: (a)->(b), (b)->(c), (c)->(d)
+# arrows between panels: (a)->(b), (b)->(c)
 fig.add_artist(FancyArrowPatch((0.475, 0.70), (0.565, 0.70), transform=fig.transFigure, arrowstyle='-|>', mutation_scale=7, lw=0.7, color=INK))
 fig.add_artist(FancyArrowPatch((0.66, 0.51), (0.47, 0.44), transform=fig.transFigure, arrowstyle='-|>', mutation_scale=7, lw=0.7, color=INK, connectionstyle='arc3,rad=0.0'))
-fig.add_artist(FancyArrowPatch((0.475, 0.30), (0.565, 0.30), transform=fig.transFigure, arrowstyle='-|>', mutation_scale=7, lw=0.7, color=INK))
+# (d) is a diagnostic, not a pipeline step: no arrow (c)->(d)
 save(fig, 'fig1_framework')
 print('cls', names[cls], 'err', err)

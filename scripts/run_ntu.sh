@@ -3,10 +3,13 @@
 # Each line is one training run (65 epochs, Apple M5 Max MPS: about 5 min/epoch on NTU RGB+D 60);
 # runs resume from runs/<tag>/<name>/ckpt.pt when interrupted. Outputs: runs/<tag>/<name>/{final.json,log.txt,logits.npy,labels.npy,model.pt}
 set -e
-# full CTR-GCN (GAP) and CTR-GCN + LKP (zero-initialised residual branch)
-python train.py --data ntu60  --split xsub --stream j --head gap --workers 0 --tag main
+# full CTR-GCN (GAP) and CTR-GCN + LKP (zero-initialised residual branch); four streams on NTU RGB+D 60 X-Sub
+for st in j b jm bm; do
+  python train.py --data ntu60 --split xsub --stream $st --head gap --workers 0 --tag main
+  python train.py --data ntu60 --split xsub --stream $st --head mkp --kw '{"stages":[9],"fuse":"res","kdrop":0.5}' --workers 0 --tag mainv5
+done
 python train.py --data ntu120 --split xsub --stream j --head gap --workers 0 --tag main
-python train.py --data ntu60  --split xsub --stream j --head mkp --kw '{"stages":[9],"fuse":"res","kdrop":0.5}' --workers 0 --tag mainv5
+python train.py --data ntu120 --split xsub --stream j --head mkp --kw '{"stages":[9],"fuse":"res","kdrop":0.5}' --workers 0 --tag mainv5
 # CTR-GCN-S: all temporal convolutions removed (--tk 1)
 for s in 1 2; do
   python train.py --data ntu60 --split xsub --stream j --tk 1 --workers 0 --tag spatial --head gap --seed $s
@@ -24,5 +27,6 @@ for s in 1 2 3; do
   python train.py --data ucla --split v3 --bs 16 --wd 1e-4 --steps 50 --T 52 --workers 0 --repeat 5 --head mkp --kw '{"stages":[9],"fuse":"res","kdrop":0.5}' --seed $s --tag ucla5v5
 done
 # statistics and class-level analysis
-python final_stats.py
-python ntu_analysis.py
+python final_stats.py      # Table 3 McNemar tests (spatial-only backbone)
+python ensemble4.py        # Table 4 four-stream fusion
+python ntu_analysis.py     # Fig. 5 class-level analysis

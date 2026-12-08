@@ -5,8 +5,8 @@ MODELS = [('pgcn+lkp', 'PGCN + LKP (ours)', C['ours'], '-', 'o'), ('pgcn+gap', '
           ('pgcn+tf', 'PGCN + Transformer', C['tf'], '-', '^'), ('pgcn+attn', 'PGCN + Attention', C['attn'], '-', 'v'),
           ('stgcn', 'ST-GCN', '#999933', '--', 'h'), ('ctrgcn', 'CTR-GCN', C['cov'], '--', 'D'), ('lstm', 'LSTM', C['lstm'], '--', 'x'), ('sttr', 'ST-Transformer', C['sttr'], '--', 'P'),
           ('psgcn+lkp', 'PSGCN + LKP (ours)', C['ours'], ':', 'o'), ('psgcn+gap', 'PSGCN + GAP', C['gap'], ':', 's')]
-PERT = [('tempo', [0.5, 0.71, 1.0, 1.41, 2.0], 'tempo factor $\\rho$', True), ('warp', [0.0, 0.25, 0.5, 0.75], 'warp strength $v$', False),
-        ('drop', [0.0, 0.1, 0.2, 0.3, 0.4, 0.5], 'frame-drop rate', False), ('noise', [0.0, 0.02, 0.05, 0.1], 'joint noise $\\sigma$', False),
+PERT = [('tempo', [0.5, 0.71, 1.0, 1.41, 2.0], 'tempo factor $\\rho$', True), ('warp', [0.0, 0.25, 0.5, 0.75], 'warp strength $\\omega$', False),
+        ('drop', [0.0, 0.1, 0.2, 0.3, 0.4, 0.5], 'frame-drop rate', False), ('noise', [0.0, 0.02, 0.05, 0.1], 'joint noise $\\sigma_n$', False),
         ('partial', [0.4, 0.6, 0.8, 1.0], 'observed fraction', False)]
 
 

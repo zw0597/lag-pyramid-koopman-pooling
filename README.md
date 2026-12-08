@@ -48,18 +48,32 @@ run for the Kinect benchmarks). `pip install -r requirements.txt`.
 
 ```bash
 cd kinect && bash ../scripts/run_kinect.sh     # Tables 2, 4, 5, Figs. 2-4, 7 (Kinect + controlled study)
-cd ntu    && bash ../scripts/run_ntu.sh        # Table 3, Fig. 5, McNemar tests
+cd ntu    && bash ../scripts/run_ntu.sh        # Tables 3-4, Fig. 5, McNemar tests
 ```
 
-Main CTR-GCN results (joint stream, accuracy of the last epoch, %; run folders under `ntu/runs/`):
+Main CTR-GCN results (joint stream unless stated, accuracy of the last epoch, %; run folders under `ntu/runs/`;
+p: exact McNemar test against the GAP counterpart):
 
 | Model | NTU-60 X-Sub | NTU-60 X-View | NTU-120 X-Sub | NW-UCLA |
 |---|---|---|---|---|
 | CTR-GCN (GAP) | 89.21 | – | 83.83 | 92.17 ± 0.44 |
-| CTR-GCN + LKP | 89.45 | – | – | 92.53 ± 0.20 |
+| CTR-GCN + LKP | 89.45 (p = 0.26) | – | 83.34 (p < 0.001) | 92.53 ± 0.20 |
 | CTR-GCN-S (GAP) | 83.39 ± 0.03 | 91.61 | 75.35 | – |
 | CTR-GCN-S + GAP-MLP | 83.36 | – | 76.33 | – |
-| CTR-GCN-S + LKP | 85.00 ± 0.09 | 92.57 | 77.50 | – |
+| CTR-GCN-S + LKP | 85.00 ± 0.09 | 92.57 (p < 1e-6) | 77.50 (p < 1e-37) | – |
+
+CTR-GCN-S has no temporal convolutions; this is the setting LKP is designed for. On the full CTR-GCN, LKP brings no
+consistent gain (-0.49 to +0.36 points).
+
+Four-stream fusion on NTU-60 X-Sub (full CTR-GCN, weights 0.6/0.6/0.4/0.4, `ntu/ensemble4.py`):
+
+| Stream | GAP | + LKP | p |
+|---|---|---|---|
+| joint | 89.21 | 89.45 | 0.26 |
+| bone | 89.64 | 89.96 | 0.12 |
+| joint motion | 87.77 | 87.31 | 0.034 |
+| bone motion | 87.38 | 86.62 | 0.001 |
+| **4-stream fusion** | **92.00** | **92.16** | 0.27 |
 
 `ntu/runs/main`, `mainv5` and `spatial` hold the NTU runs; `ucla5` (GAP) and `ucla5v5` (LKP, residual fusion) the
 NW-UCLA runs of the table. NW-UCLA was the development benchmark for the CTR-GCN configuration; the exploratory
