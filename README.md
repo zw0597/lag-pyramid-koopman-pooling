@@ -1,14 +1,14 @@
 # Lag-pyramid Koopman Pooling (LKP)
 
 Code, configurations and per-run results for the manuscript
-**"Lag-pyramid Koopman pooling: tempo-invariant temporal modelling for lightweight skeleton-based action recognition"**
+**"Lag-pyramid Koopman pooling: order-aware and tempo-invariant temporal aggregation for skeleton-based action recognition"**
 (submitted to *Pattern Recognition*).
 
 LKP replaces global average pooling (GAP) at the end of a skeleton encoder. It projects the frame features onto
 several learned latent subspaces, estimates affine Koopman operators in closed form (ridge regression) on a geometric
 pyramid of lags, and pools them with a network shared along the logarithmic lag axis. A change of tempo becomes a
 shift along that axis, so the descriptor is order-aware, independent of the sequence length and tempo-invariant on the
-pyramid grid.
+pyramid grid (for affine latent dynamics).
 
 ## Layout
 
@@ -19,8 +19,9 @@ pyramid grid.
 | `kinect/exp.py`, `synth.py`, `robust.py`, `analysis.py` | Kinect experiments, controlled study, robustness tests, operator analysis |
 | `kinect/summarize.py`, `tables.py`, `fig*.py` | result tables and figures of the paper |
 | `ntu/models.py` | CTR-GCN re-implementation with the LKP head (`--head mkp`), GAP-MLP control, spatial-only variant (`--tk 1`) |
+| `ntu/sgn.py`, `ntu/train_sgn.py` | SGN (Zhang et al., CVPR 2020) ported from the official implementation, with LKP (`--head mkp`), a parameter-matched MLP (`--head mlp`) and an option without the frame-index embedding (`--notem`); official training recipe |
 | `ntu/train.py`, `ntu_data.py` | NTU RGB+D 60/120 and NW-UCLA training (original CTR-GCN recipe, last-epoch accuracy) |
-| `ntu/final_stats.py`, `ntu_analysis.py`, `robust_eval.py` | McNemar tests, class-level / reversal-pair analysis, robustness |
+| `ntu/final_stats.py`, `sgn_stats.py`, `ntu_analysis.py`, `robust_eval.py` | McNemar tests, class-level / reversal-pair analysis, robustness |
 | `scripts/run_kinect.sh`, `scripts/run_ntu.sh` | every command used for the reported runs |
 | `kinect/results/`, `ntu/runs/*/*/{final.json,log.txt}`, `analysis/` | per-run predictions and summaries behind every table and figure |
 
@@ -62,8 +63,15 @@ p: exact McNemar test against the GAP counterpart):
 | CTR-GCN-S + GAP-MLP | 83.36 | – | 76.33 | – |
 | CTR-GCN-S + LKP | 85.00 ± 0.09 | 92.57 (p < 1e-6) | 77.50 (p < 1e-37) | – |
 
-CTR-GCN-S has no temporal convolutions; this is the setting LKP is designed for. On the full CTR-GCN, LKP brings no
-consistent gain (-0.49 to +0.36 points).
+| SGN (max pooling) | 88.28 ± 0.22 | – | – | – |
+| SGN + MLP | 88.45 ± 0.11 | – | – | – |
+| SGN + LKP | 87.77 ± 0.26 | – | – | – |
+
+CTR-GCN-S has no temporal convolutions; this is the setting LKP is designed for. On encoders that already encode
+temporal order, the full CTR-GCN and SGN (three seeds, `ntu/runs/sgn`), LKP brings no consistent gain (-0.51 to
++0.36 points). Without its frame-index embedding SGN is unchanged (88.40 ± 0.15) and LKP still does not help
+(87.87 ± 0.43, `ntu/runs/sgn_notem`): the width-3 temporal convolution and frame differences already supply the order
+information. SGN runs report the last epoch; the official script reports the best test epoch (89.0 in the paper).
 
 Four-stream fusion on NTU-60 X-Sub (full CTR-GCN, weights 0.6/0.6/0.4/0.4, `ntu/ensemble4.py`):
 
@@ -75,7 +83,7 @@ Four-stream fusion on NTU-60 X-Sub (full CTR-GCN, weights 0.6/0.6/0.4/0.4, `ntu/
 | bone motion | 87.38 | 86.62 | 0.001 |
 | **4-stream fusion** | **92.00** | **92.16** | 0.27 |
 
-`ntu/runs/main`, `mainv5` and `spatial` hold the NTU runs; `ucla5` (GAP) and `ucla5v5` (LKP, residual fusion) the
+`ntu/runs/main`, `mainv5`, `spatial`, `sgn` and `sgn_notem` hold the NTU runs; `ucla5` (GAP) and `ucla5v5` (LKP, residual fusion) the
 NW-UCLA runs of the table. NW-UCLA was the development benchmark for the CTR-GCN configuration; the exploratory
 single-seed variants are kept for completeness (`ucla5/ucla_v3_j_mkp_s1`: concatenation with β = 0.1;
 `ucla5v1`: residual with β = 0.1; `ucla5v3`: two attachment stages; `ucla5v6`: concatenation).

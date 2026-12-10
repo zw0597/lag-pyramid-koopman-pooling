@@ -1,0 +1,122 @@
+{"data": "ntu60", "split": "xsub", "head": "max", "seed": 1, "epochs": 120, "bs": 64, "seg": 20, "eval_every": 5, "notem": true, "stream": "j", "tag": "sgn_notem"} params 691048
+ep 0 loss 2.5123 train_acc 0.4080 lr 0.001 3081s
+ep 1 loss 1.8610 train_acc 0.6213 lr 0.001 99s
+ep 2 loss 1.6969 train_acc 0.6788 lr 0.001 101s
+ep 3 loss 1.6027 train_acc 0.7131 lr 0.001 107s
+ep 4 loss 1.5358 train_acc 0.7411 lr 0.001 107s test 0.7657
+ep 5 loss 1.4865 train_acc 0.7555 lr 0.001 96s
+ep 6 loss 1.4431 train_acc 0.7756 lr 0.001 105s
+ep 7 loss 1.4119 train_acc 0.7844 lr 0.001 100s
+ep 8 loss 1.3890 train_acc 0.7943 lr 0.001 102s
+ep 9 loss 1.3696 train_acc 0.8014 lr 0.001 99s test 0.8046
+ep 10 loss 1.3498 train_acc 0.8103 lr 0.001 110s
+ep 11 loss 1.3330 train_acc 0.8143 lr 0.001 103s
+ep 12 loss 1.3187 train_acc 0.8211 lr 0.001 102s
+ep 13 loss 1.3052 train_acc 0.8266 lr 0.001 106s
+ep 14 loss 1.2884 train_acc 0.8311 lr 0.001 110s test 0.8270
+ep 15 loss 1.2746 train_acc 0.8391 lr 0.001 107s
+ep 16 loss 1.2730 train_acc 0.8385 lr 0.001 108s
+ep 17 loss 1.2563 train_acc 0.8453 lr 0.001 101s
+ep 18 loss 1.2522 train_acc 0.8458 lr 0.001 105s
+ep 19 loss 1.2383 train_acc 0.8534 lr 0.001 96s test 0.8315
+ep 20 loss 1.2320 train_acc 0.8523 lr 0.001 97s
+ep 21 loss 1.2302 train_acc 0.8534 lr 0.001 95s
+ep 22 loss 1.2198 train_acc 0.8581 lr 0.001 101s
+ep 23 loss 1.2134 train_acc 0.8599 lr 0.001 106s
+ep 24 loss 1.2054 train_acc 0.8629 lr 0.001 107s test 0.8411
+ep 25 loss 1.2019 train_acc 0.8640 lr 0.001 110s
+ep 26 loss 1.1927 train_acc 0.8690 lr 0.001 105s
+ep 27 loss 1.1882 train_acc 0.8688 lr 0.001 107s
+ep 28 loss 1.1852 train_acc 0.8727 lr 0.001 106s
+ep 29 loss 1.1818 train_acc 0.8725 lr 0.001 107s test 0.8407
+ep 30 loss 1.1739 train_acc 0.8756 lr 0.001 108s
+ep 31 loss 1.1736 train_acc 0.8740 lr 0.001 105s
+ep 32 loss 1.1676 train_acc 0.8770 lr 0.001 136s
+ep 33 loss 1.1638 train_acc 0.8791 lr 0.001 143s
+ep 34 loss 1.1624 train_acc 0.8788 lr 0.001 142s test 0.8447
+ep 35 loss 1.1566 train_acc 0.8824 lr 0.001 142s
+ep 36 loss 1.1541 train_acc 0.8832 lr 0.001 146s
+ep 37 loss 1.1506 train_acc 0.8831 lr 0.001 145s
+ep 38 loss 1.1456 train_acc 0.8874 lr 0.001 150s
+ep 39 loss 1.1464 train_acc 0.8873 lr 0.001 150s test 0.8446
+ep 40 loss 1.1427 train_acc 0.8880 lr 0.001 137s
+ep 41 loss 1.1409 train_acc 0.8870 lr 0.001 134s
+ep 42 loss 1.1362 train_acc 0.8910 lr 0.001 148s
+ep 43 loss 1.1328 train_acc 0.8913 lr 0.001 137s
+ep 44 loss 1.1301 train_acc 0.8924 lr 0.001 141s test 0.8496
+ep 45 loss 1.1295 train_acc 0.8930 lr 0.001 139s
+ep 46 loss 1.1224 train_acc 0.8954 lr 0.001 138s
+ep 47 loss 1.1253 train_acc 0.8930 lr 0.001 139s
+ep 48 loss 1.1218 train_acc 0.8946 lr 0.001 144s
+ep 49 loss 1.1234 train_acc 0.8929 lr 0.001 133s test 0.8521
+ep 50 loss 1.1167 train_acc 0.8978 lr 0.001 134s
+ep 51 loss 1.1177 train_acc 0.8970 lr 0.001 133s
+ep 52 loss 1.1118 train_acc 0.8985 lr 0.001 150s
+ep 53 loss 1.1133 train_acc 0.9001 lr 0.001 156s
+ep 54 loss 1.1130 train_acc 0.8978 lr 0.001 154s test 0.8533
+ep 55 loss 1.1100 train_acc 0.8987 lr 0.001 121s
+ep 56 loss 1.1055 train_acc 0.9015 lr 0.001 120s
+ep 57 loss 1.1082 train_acc 0.8994 lr 0.001 108s
+ep 58 loss 1.1047 train_acc 0.9025 lr 0.001 123s
+ep 59 loss 1.0975 train_acc 0.9046 lr 0.0001 126s test 0.8524
+ep 60 loss 1.0314 train_acc 0.9308 lr 0.0001 115s
+ep 61 loss 1.0064 train_acc 0.9406 lr 0.0001 118s
+ep 62 loss 0.9993 train_acc 0.9430 lr 0.0001 119s
+ep 63 loss 0.9909 train_acc 0.9457 lr 0.0001 115s
+ep 64 loss 0.9852 train_acc 0.9476 lr 0.0001 115s test 0.8756
+ep 65 loss 0.9812 train_acc 0.9505 lr 0.0001 126s
+ep 66 loss 0.9780 train_acc 0.9509 lr 0.0001 104s
+ep 67 loss 0.9774 train_acc 0.9500 lr 0.0001 100s
+ep 68 loss 0.9726 train_acc 0.9522 lr 0.0001 111s
+ep 69 loss 0.9688 train_acc 0.9533 lr 0.0001 126s test 0.8782
+ep 70 loss 0.9659 train_acc 0.9550 lr 0.0001 116s
+ep 71 loss 0.9629 train_acc 0.9561 lr 0.0001 105s
+ep 72 loss 0.9624 train_acc 0.9571 lr 0.0001 123s
+ep 73 loss 0.9609 train_acc 0.9559 lr 0.0001 121s
+ep 74 loss 0.9572 train_acc 0.9581 lr 0.0001 124s test 0.8806
+ep 75 loss 0.9558 train_acc 0.9594 lr 0.0001 104s
+ep 76 loss 0.9550 train_acc 0.9591 lr 0.0001 99s
+ep 77 loss 0.9528 train_acc 0.9606 lr 0.0001 98s
+ep 78 loss 0.9509 train_acc 0.9605 lr 0.0001 101s
+ep 79 loss 0.9515 train_acc 0.9598 lr 0.0001 110s test 0.8784
+ep 80 loss 0.9528 train_acc 0.9602 lr 0.0001 124s
+ep 81 loss 0.9450 train_acc 0.9625 lr 0.0001 124s
+ep 82 loss 0.9463 train_acc 0.9631 lr 0.0001 106s
+ep 83 loss 0.9459 train_acc 0.9629 lr 0.0001 97s
+ep 84 loss 0.9439 train_acc 0.9634 lr 0.0001 99s test 0.8803
+ep 85 loss 0.9433 train_acc 0.9632 lr 0.0001 96s
+ep 86 loss 0.9399 train_acc 0.9638 lr 0.0001 92s
+ep 87 loss 0.9400 train_acc 0.9641 lr 0.0001 93s
+ep 88 loss 0.9375 train_acc 0.9642 lr 0.0001 93s
+ep 89 loss 0.9405 train_acc 0.9633 lr 1e-05 94s test 0.8788
+ep 90 loss 0.9317 train_acc 0.9682 lr 1e-05 93s
+ep 91 loss 0.9298 train_acc 0.9682 lr 1e-05 92s
+ep 92 loss 0.9285 train_acc 0.9691 lr 1e-05 96s
+ep 93 loss 0.9288 train_acc 0.9680 lr 1e-05 93s
+ep 94 loss 0.9264 train_acc 0.9691 lr 1e-05 93s test 0.8826
+ep 95 loss 0.9278 train_acc 0.9694 lr 1e-05 93s
+ep 96 loss 0.9264 train_acc 0.9692 lr 1e-05 93s
+ep 97 loss 0.9282 train_acc 0.9691 lr 1e-05 94s
+ep 98 loss 0.9267 train_acc 0.9692 lr 1e-05 93s
+ep 99 loss 0.9248 train_acc 0.9705 lr 1e-05 96s test 0.8821
+ep 100 loss 0.9273 train_acc 0.9689 lr 1e-05 94s
+ep 101 loss 0.9251 train_acc 0.9708 lr 1e-05 93s
+ep 102 loss 0.9240 train_acc 0.9698 lr 1e-05 93s
+ep 103 loss 0.9232 train_acc 0.9708 lr 1e-05 93s
+ep 104 loss 0.9238 train_acc 0.9697 lr 1e-05 93s test 0.8823
+ep 105 loss 0.9241 train_acc 0.9696 lr 1e-05 99s
+ep 106 loss 0.9224 train_acc 0.9706 lr 1e-05 94s
+ep 107 loss 0.9237 train_acc 0.9700 lr 1e-05 97s
+ep 108 loss 0.9222 train_acc 0.9713 lr 1e-05 93s
+ep 109 loss 0.9226 train_acc 0.9705 lr 1e-06 94s test 0.8811
+ep 110 loss 0.9220 train_acc 0.9713 lr 1e-06 96s test 0.8818
+ep 111 loss 0.9225 train_acc 0.9705 lr 1e-06 95s test 0.8830
+ep 112 loss 0.9204 train_acc 0.9715 lr 1e-06 93s test 0.8825
+ep 113 loss 0.9221 train_acc 0.9703 lr 1e-06 96s test 0.8827
+ep 114 loss 0.9215 train_acc 0.9712 lr 1e-06 95s test 0.8819
+ep 115 loss 0.9228 train_acc 0.9707 lr 1e-06 94s test 0.8820
+ep 116 loss 0.9233 train_acc 0.9707 lr 1e-06 97s test 0.8826
+ep 117 loss 0.9211 train_acc 0.9711 lr 1e-06 94s test 0.8810
+ep 118 loss 0.9215 train_acc 0.9700 lr 1e-06 93s test 0.8811
+ep 119 loss 0.9223 train_acc 0.9711 lr 1e-06 93s test 0.8829
+FINAL test (5 samplings, last epoch) 0.8829  params 691048  5.15 h

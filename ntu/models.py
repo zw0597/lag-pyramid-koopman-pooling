@@ -233,8 +233,9 @@ def lag_matrices(T, taus, device, dtype=torch.float32):
     if key not in _LAGMATS:
         L = len(taus); W = torch.zeros(L, T); Q = torch.zeros(L, T, T)
         for k, tau in enumerate(taus):
-            n = int(math.floor(T - 1 - tau)) + 1; i0 = int(math.floor(tau)); f = tau - i0
-            W[k, :n] = 1.0 / n
+            n = max(int(math.floor(T - 1 - tau)) + 1, 0); i0 = int(math.floor(tau)); f = tau - i0
+            if n:                                    # n_tau = 0 (lag longer than the clip): G = A = 0, K = 0
+                W[k, :n] = 1.0 / n
             for t in range(n):
                 Q[k, t + i0, t] += (1 - f) / n
                 if f > 0:
@@ -266,10 +267,10 @@ def koopman_operators_loop(z, taus, lam=1.0, eps=1e-4):
     I = torch.eye(d + 1, device=z.device, dtype=z.dtype)
     Ks = []
     for tau in taus:
-        n = int(math.floor(T - 1 - tau)) + 1
+        n = max(int(math.floor(T - 1 - tau)) + 1, 0)
         p, zn = psi[:, :n], frac_shift(z, tau)[:, :n]
-        G = p.transpose(1, 2) @ p / n
-        A = zn.transpose(1, 2) @ p / n
+        G = p.transpose(1, 2) @ p / max(n, 1)
+        A = zn.transpose(1, 2) @ p / max(n, 1)
         reg = lam * torch.diagonal(G, dim1=1, dim2=2).sum(-1) / (d + 1) + eps
         Ks.append(torch.linalg.solve(G + reg[:, None, None] * I, A.transpose(1, 2)).transpose(1, 2))
     return torch.stack(Ks, 1)

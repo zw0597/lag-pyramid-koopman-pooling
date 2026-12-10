@@ -26,7 +26,15 @@ for s in 1 2 3; do
   python train.py --data ucla --split v3 --bs 16 --wd 1e-4 --steps 50 --T 52 --workers 0 --repeat 5 --head gap --seed $s --tag ucla5
   python train.py --data ucla --split v3 --bs 16 --wd 1e-4 --steps 50 --T 52 --workers 0 --repeat 5 --head mkp --kw '{"stages":[9],"fuse":"res","kdrop":0.5}' --seed $s --tag ucla5v5
 done
+# SGN (official recipe; three seeds) and SGN without the frame-index embedding (two seeds)
+for s in 1 2 3; do for h in max mkp mlp; do
+  python train_sgn.py --data ntu60 --split xsub --head $h --seed $s --tag sgn
+done; done
+for s in 1 2; do for h in max mkp; do
+  python train_sgn.py --data ntu60 --split xsub --head $h --seed $s --notem --tag sgn_notem
+done; done
 # statistics and class-level analysis
 python final_stats.py      # Table 3 McNemar tests (spatial-only backbone)
 python ensemble4.py        # Table 4 four-stream fusion
+python sgn_stats.py        # SGN rows of Table 3, McNemar tests
 python ntu_analysis.py     # Fig. 5 class-level analysis
