@@ -25,8 +25,8 @@ pyramid grid (for affine latent dynamics).
 | `scripts/run_kinect.sh`, `scripts/run_ntu.sh` | every command used for the reported runs |
 | `kinect/results/`, `ntu/runs/*/*/{final.json,log.txt}`, `analysis/` | per-run predictions and summaries behind every table and figure |
 
-Trained models (`ntu_models.tar.gz`, `kinect_models.tar.gz`) and NTU test logits (`ntu_logits.tar.gz`) are attached to
-the GitHub release. Extract the NTU archives inside `ntu/runs/` and the Kinect archive inside `kinect/results/`.
+Trained models (`ntu_models.tar.gz`, `kinect_models.tar.gz`) and NTU test logits (`ntu_logits.tar.gz`; SGN and
+second-seed X-View logits in `sgn_logits.tar.gz`) are attached to the GitHub release. Extract the NTU archives inside `ntu/runs/` and the Kinect archive inside `kinect/results/`.
 
 ## Data
 
@@ -72,6 +72,10 @@ temporal order, the full CTR-GCN and SGN (three seeds, `ntu/runs/sgn`), LKP brin
 +0.36 points). Without its frame-index embedding SGN is unchanged (88.40 ± 0.15) and LKP still does not help
 (87.87 ± 0.43, `ntu/runs/sgn_notem`): the width-3 temporal convolution and frame differences already supply the order
 information. SGN runs report the last epoch; the official script reports the best test epoch (89.0 in the paper).
+
+A second seed of CTR-GCN-S on NTU-60 X-View reached 92.49 with LKP (`spatial/ntu60_xview_j_mkp_tk1_s2`); its GAP
+counterpart diverged (loss NaN at epoch 48, `spatial/ntu60_xview_j_gap_tk1_s2`) and was not repeated, so the table
+reports the first, paired seed.
 
 Four-stream fusion on NTU-60 X-Sub (full CTR-GCN, weights 0.6/0.6/0.4/0.4, `ntu/ensemble4.py`):
 
