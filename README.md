@@ -21,6 +21,7 @@ pyramid grid (for affine latent dynamics).
 | `ntu/models.py` | CTR-GCN re-implementation with the LKP head (`--head mkp`), GAP-MLP control, spatial-only variant (`--tk 1`) |
 | `ntu/sgn.py`, `ntu/train_sgn.py` | SGN (Zhang et al., CVPR 2020) ported from the official implementation, with LKP (`--head mkp`), a parameter-matched MLP (`--head mlp`) and an option without the frame-index embedding (`--notem`); official training recipe |
 | `ntu/train.py`, `ntu_data.py` | NTU RGB+D 60/120 and NW-UCLA training (original CTR-GCN recipe, last-epoch accuracy) |
+| `ntu/early_eval.py`, `early_stats.py`, `early_tex.py` | early recognition (first 10-90% of each test sequence, no retraining; Supplementary Table S4) |
 | `ntu/final_stats.py`, `sgn_stats.py`, `ntu_analysis.py`, `robust_eval.py` | McNemar tests, class-level / reversal-pair analysis, robustness |
 | `scripts/run_kinect.sh`, `scripts/run_ntu.sh` | every command used for the reported runs |
 | `kinect/results/`, `ntu/runs/*/*/{final.json,log.txt}`, `analysis/` | per-run predictions and summaries behind every table and figure |

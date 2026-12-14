@@ -37,4 +37,8 @@ done; done
 python final_stats.py      # Table 3 McNemar tests (spatial-only backbone)
 python ensemble4.py        # Table 4 four-stream fusion
 python sgn_stats.py        # SGN rows of Table 3, McNemar tests
+# early recognition (Supplementary Table S4): needs model.pt / logits.npy from the release archives
+python early_eval.py runs/spatial/ntu60_xsub_j_{gap,mkp}_tk1_s{1,2} runs/spatial/ntu60_xsub_j_gapmlp_tk1_s1 \
+  runs/main/ntu60_xsub_j_gap_s1 runs/mainv5/ntu60_xsub_j_mkp_s1 runs/spatial/ntu120_xsub_j_{gap,mkp,gapmlp}_tk1_s1
+python early_stats.py && python early_tex.py
 python ntu_analysis.py     # Fig. 5 class-level analysis
