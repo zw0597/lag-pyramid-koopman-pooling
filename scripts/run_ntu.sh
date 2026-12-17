@@ -42,3 +42,9 @@ python early_eval.py runs/spatial/ntu60_xsub_j_{gap,mkp}_tk1_s{1,2} runs/spatial
   runs/main/ntu60_xsub_j_gap_s1 runs/mainv5/ntu60_xsub_j_mkp_s1 runs/spatial/ntu120_xsub_j_{gap,mkp,gapmlp}_tk1_s1
 python early_stats.py && python early_tex.py
 python ntu_analysis.py     # Fig. 5 class-level analysis
+# order-aware controls on CTR-GCN-S (Table 3) and time-reversal probe (Supplementary Table S5)
+for h in tpp tf; do python train.py --stream j --tk 1 --workers 0 --tag spatial --data ntu60 --split xsub --head $h --kw '{"stages":[9]}' --seed 1; done
+python ordered_stats.py
+python reverse_eval.py runs/spatial/ntu60_xsub_j_{gap,mkp}_tk1_s{1,2} runs/spatial/ntu60_xsub_j_{gapmlp,tpp,tf}_tk1_s1 \
+  runs/main/ntu60_xsub_j_gap_s1 runs/mainv5/ntu60_xsub_j_mkp_s1
+python reverse_stats.py

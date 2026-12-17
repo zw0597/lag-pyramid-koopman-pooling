@@ -18,16 +18,18 @@ pyramid grid (for affine latent dynamics).
 | `kinect/core.py`, `data.py`, `build_data.py` | skeleton normalisation, augmentation, MSR Action3D / Florence3D / UTKinect-Action3D loaders |
 | `kinect/exp.py`, `synth.py`, `robust.py`, `analysis.py` | Kinect experiments, controlled study, robustness tests, operator analysis |
 | `kinect/summarize.py`, `tables.py`, `fig*.py` | result tables and figures of the paper |
-| `ntu/models.py` | CTR-GCN re-implementation with the LKP head (`--head mkp`), GAP-MLP control, spatial-only variant (`--tk 1`) |
+| `ntu/models.py` | CTR-GCN re-implementation with the LKP head (`--head mkp`), GAP-MLP control, order-aware controls (`--head tpp`, `--head tf`), spatial-only variant (`--tk 1`) |
 | `ntu/sgn.py`, `ntu/train_sgn.py` | SGN (Zhang et al., CVPR 2020) ported from the official implementation, with LKP (`--head mkp`), a parameter-matched MLP (`--head mlp`) and an option without the frame-index embedding (`--notem`); official training recipe |
 | `ntu/train.py`, `ntu_data.py` | NTU RGB+D 60/120 and NW-UCLA training (original CTR-GCN recipe, last-epoch accuracy) |
 | `ntu/early_eval.py`, `early_stats.py`, `early_tex.py` | early recognition (first 10-90% of each test sequence, no retraining; Supplementary Table S4) |
+| `ntu/reverse_eval.py`, `reverse_stats.py`, `ordered_stats.py` | time-reversal probe (test sequences played backwards; Supplementary Table S5) and statistics of the order-aware controls |
 | `ntu/final_stats.py`, `sgn_stats.py`, `ntu_analysis.py`, `robust_eval.py` | McNemar tests, class-level / reversal-pair analysis, robustness |
 | `scripts/run_kinect.sh`, `scripts/run_ntu.sh` | every command used for the reported runs |
 | `kinect/results/`, `ntu/runs/*/*/{final.json,log.txt}`, `analysis/` | per-run predictions and summaries behind every table and figure |
 
 Trained models (`ntu_models.tar.gz`, `kinect_models.tar.gz`) and NTU test logits (`ntu_logits.tar.gz`; SGN and
-second-seed X-View logits in `sgn_logits.tar.gz`) are attached to the GitHub release. Extract the NTU archives inside `ntu/runs/` and the Kinect archive inside `kinect/results/`.
+second-seed X-View logits in `sgn_logits.tar.gz`; models, logits and reversed-sequence logits of the order-aware
+controls and the time-reversal probe in `order_probe.tar.gz`) are attached to the GitHub release. Extract the NTU archives inside `ntu/runs/` and the Kinect archive inside `kinect/results/`.
 
 ## Data
 
@@ -62,13 +64,20 @@ p: exact McNemar test against the GAP counterpart):
 | CTR-GCN + LKP | 89.45 (p = 0.26) | – | 83.34 (p < 0.001) | 92.53 ± 0.20 |
 | CTR-GCN-S (GAP) | 83.39 ± 0.03 | 91.61 | 75.35 | – |
 | CTR-GCN-S + GAP-MLP | 83.36 | – | 76.33 | – |
+| CTR-GCN-S + TPP | 83.60 (p = 0.36) | – | – | – |
+| CTR-GCN-S + Transformer | 81.47 (p < 1e-12) | – | – | – |
 | CTR-GCN-S + LKP | 85.00 ± 0.09 | 92.57 (p < 1e-6) | 77.50 (p < 1e-37) | – |
 
 | SGN (max pooling) | 88.28 ± 0.22 | – | – | – |
 | SGN + MLP | 88.45 ± 0.11 | – | – | – |
 | SGN + LKP | 87.77 ± 0.26 | – | – | – |
 
-CTR-GCN-S has no temporal convolutions; this is the setting LKP is designed for. On encoders that already encode
+CTR-GCN-S has no temporal convolutions; this is the setting LKP is designed for. Two order-aware aggregators of the
+same size, input and fusion (`--head tpp`: temporal pyramid pooling; `--head tf`: one-layer transformer with learned
+positional embeddings; seed 1, `ntu/ordered_stats.py`) do not close the gap: LKP beats TPP (p = 2e-7) and the
+transformer (p = 2e-39). The time-reversal probe (`ntu/reverse_eval.py`, `reverse_stats.py`; Supplementary Table S5)
+shows that TPP is direction-sensitive but loses accuracy on the non-reversal classes, and that the transformer is as
+insensitive to time reversal as GAP. On encoders that already encode
 temporal order, the full CTR-GCN and SGN (three seeds, `ntu/runs/sgn`), LKP brings no consistent gain (-0.51 to
 +0.36 points). Without its frame-index embedding SGN is unchanged (88.40 ± 0.15) and LKP still does not help
 (87.87 ± 0.43, `ntu/runs/sgn_notem`): the width-3 temporal convolution and frame differences already supply the order

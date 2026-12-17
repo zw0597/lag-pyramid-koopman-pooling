@@ -347,6 +347,46 @@ class KoopmanPool(nn.Module):
         return semigroup_loss(self._K, self.s)
 
 
+class SeqPool(nn.Module):
+    """Order-aware baseline aggregators on the same input as KoopmanPool (part-pooled frame embeddings of one stage),
+    parameter-matched to it and fused in the same way (concatenation with GAP).
+    kind='tf' : linear projection -> learned positional embeddings -> 1-layer transformer encoder (4 heads,
+                feed-forward 2*dm) -> mean over frames -> linear to q   (the transformer aggregator of the Kinect study)
+    kind='tpp': linear projection + GELU -> temporal pyramid pooling (means over 1, 2 and 4 equal segments) -> linear to q
+    """
+    def __init__(self, C, parts, kind='tf', dm=168, dp=160, q=256, max_t=64):
+        super().__init__()
+        self.parts, self.kind = parts, kind
+        Cin = C * (len(parts) if parts else 1)
+        if kind == 'tf':
+            self.proj = nn.Linear(Cin, dm)
+            self.pe = nn.Parameter(torch.zeros(1, max_t, dm)); nn.init.trunc_normal_(self.pe, std=0.02)
+            self.tf = nn.TransformerEncoder(nn.TransformerEncoderLayer(dm, 4, 2 * dm, 0.1, batch_first=True), 1)
+            self.out = nn.Linear(dm, q)
+        else:
+            self.proj = nn.Sequential(nn.Linear(Cin, dp), nn.GELU())
+            self.levels = (1, 2, 4)
+            self.out = nn.Linear(dp * sum(self.levels), q)
+        self.outdim = q
+
+    def forward(self, x):
+        if self.parts:
+            h = torch.cat([x[..., p].mean(-1) for p in self.parts], 1)        # NM, P*C, T
+        else:
+            h = x.mean(-1)
+        h = h.transpose(1, 2)                                                 # NM, T, Cin
+        T = h.shape[1]
+        if self.kind == 'tf':
+            u = self.tf(self.proj(h) + self.pe[:, :T])
+            return self.out(u.mean(1))
+        u = self.proj(h)
+        segs = []
+        for n in self.levels:
+            b = [round(i * T / n) for i in range(n + 1)]
+            segs += [u[:, b[i]:max(b[i + 1], b[i] + 1)].mean(1) for i in range(n)]
+        return self.out(torch.cat(segs, 1))
+
+
 class CTRGCN(nn.Module):
     def __init__(self, num_class=60, num_point=25, num_person=2, in_channels=3, A=None, parts=None, head='gap',
                  head_kw=None, drop=0.0, fused=True, tk=5):
@@ -378,6 +418,10 @@ class CTRGCN(nn.Module):
                 self.fc_k = nn.Linear(kdim, num_class); nn.init.zeros_(self.fc_k.weight); nn.init.zeros_(self.fc_k.bias)
             else:
                 dim += kdim
+        if head in ('tf', 'tpp'):   # order-aware baseline aggregators, parameter-matched to LKP, concatenated with GAP
+            chans = {i: cfg[i][1] for i in range(10)}
+            self.kp = nn.ModuleList([SeqPool(chans[i], parts, kind=head, **hk) for i in self.stages])
+            dim += sum(k.outdim for k in self.kp)
         if head == 'gapmlp':      # parameter-matched control for LKP: GAP -> 2-layer MLP, concatenated with GAP
             hid = hk.get('hid', 960)
             self.mlp = nn.Sequential(nn.Linear(dim, hid), nn.GELU(), nn.Linear(hid, dim)); dim *= 2
@@ -393,7 +437,7 @@ class CTRGCN(nn.Module):
         feats = []
         for i, l in enumerate(self.layers):
             x = l(x)
-            if self.head in ('lkp', 'mkp') and i in self.stages:
+            if self.head in ('lkp', 'mkp', 'tf', 'tpp') and i in self.stages:
                 feats.append(x)
         return x, feats
 
