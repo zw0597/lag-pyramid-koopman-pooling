@@ -1,0 +1,26 @@
+{"data": "ntu60", "split": "xsub", "head": "tf", "kw": "{\"stages\":[9]}", "tag": "frozen", "epochs": 65, "bs": 64, "lr": 0.1, "wd": 0.0004, "opt": "sgd", "opt_scope": "all", "steps": "35,55", "warm": 5, "T": 64, "ls": 0.0, "seed": 1, "workers": 0, "amp": "none", "compile": 1, "bench": 0, "subset": 1.0, "eval_every": 5, "name": "", "val_holdout": 0, "select": "last"} params 1817276
+ep 0 loss 2.4611 train_acc 0.3146 lr 0.01999 1743s
+ep 1 loss 1.5075 train_acc 0.5161 lr 0.03999 1468s
+ep 2 loss 1.4743 train_acc 0.5264 lr 0.05999 1527s
+ep 3 loss 1.6662 train_acc 0.4660 lr 0.07999 1495s
+ep 4 loss 2.0266 train_acc 0.3690 lr 0.09999 1517s
+ep 5 loss 1.8781 train_acc 0.4032 lr 0.1 1551s
+ep 6 loss 2.0592 train_acc 0.3588 lr 0.1 1537s
+ep 7 loss 2.1571 train_acc 0.3323 lr 0.1 1573s
+ep 8 loss 2.2472 train_acc 0.3142 lr 0.1 1547s
+ep 9 loss 3.2072 train_acc 0.1331 lr 0.1 1575s
+ep 10 loss 3.1154 train_acc 0.1360 lr 0.1 1575s
+ep 11 loss 2.8240 train_acc 0.1871 lr 0.1 1529s
+ep 12 loss nan train_acc 0.1550 lr 0.1 1559s
+ep 13 loss nan train_acc 0.0166 lr 0.1 1539s
+ep 14 loss nan train_acc 0.0166 lr 0.1 1566s
+ep 15 loss nan train_acc 0.0166 lr 0.1 1476s
+ep 16 loss nan train_acc 0.0166 lr 0.1 1497s
+ep 17 loss nan train_acc 0.0166 lr 0.1 2537s
+ep 18 loss nan train_acc 0.0166 lr 0.1 11140s
+ep 19 loss nan train_acc 0.0166 lr 0.1 2610s
+ep 20 loss nan train_acc 0.0166 lr 0.1 2475s
+ep 21 loss nan train_acc 0.0166 lr 0.1 3337s
+ep 22 loss nan train_acc 0.0166 lr 0.1 7341s
+ep 23 loss nan train_acc 0.0166 lr 0.1 3715s
+ep 24 loss nan train_acc 0.0166 lr 0.1 23666s

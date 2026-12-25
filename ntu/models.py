@@ -82,7 +82,7 @@ class MSTCN(nn.Module):
 class CTRGC(nn.Module):
     def __init__(self, cin, cout):
         super().__init__()
-        rel, mid = (8, 16) if cin in (3, 9) else (cin // 8, cin)
+        rel, mid = (8, 16) if cin <= 9 else (cin // 8, cin)
         self.c1, self.c2 = Conv2d(cin, rel, 1), Conv2d(cin, rel, 1)
         self.c3, self.c4 = Conv2d(cin, cout, 1), Conv2d(rel, cout, 1)
         for m in self.modules():
@@ -149,7 +149,7 @@ class FusedUnitGCN(nn.Module):
     def __init__(self, cin, cout, A, residual=True):
         super().__init__()
         S = A.shape[0]; self.S, self.cout = S, cout
-        self.rel = 8 if cin in (3, 9) else cin // 8
+        self.rel = 8 if cin <= 9 else cin // 8
         self.c12 = Conv2d(cin, 2 * S * self.rel, 1)
         self.c3 = Conv2d(cin, S * cout, 1)
         self.c4 = Conv2d(S * self.rel, S * cout, 1, groups=S)

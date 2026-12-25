@@ -22,6 +22,7 @@ pyramid grid (for affine latent dynamics).
 | `ntu/sgn.py`, `ntu/train_sgn.py` | SGN (Zhang et al., CVPR 2020) ported from the official implementation, with LKP (`--head mkp`), a parameter-matched MLP (`--head mlp`) and an option without the frame-index embedding (`--notem`); official training recipe |
 | `ntu/train.py`, `ntu_data.py` | NTU RGB+D 60/120 and NW-UCLA training (original CTR-GCN recipe, last-epoch accuracy) |
 | `ntu/early_eval.py`, `early_stats.py`, `early_tex.py` | early recognition (first 10-90% of each test sequence, no retraining; Supplementary Table S4) |
+| `ntu/build_frozen2d.py`, `frozen2d.py`, `train_frozen.py`, `frozen_stats.py`, `frozen_reverse.py` | frozen per-frame features: 2D keypoints of a COCO-pre-trained HRNet (released with PoseConv3D) used without fine-tuning, aggregators trained on top (Supplementary Table S6) |
 | `ntu/reverse_eval.py`, `reverse_stats.py`, `ordered_stats.py` | time-reversal probe (test sequences played backwards; Supplementary Table S5) and statistics of the order-aware controls |
 | `ntu/final_stats.py`, `sgn_stats.py`, `ntu_analysis.py`, `robust_eval.py` | McNemar tests, class-level / reversal-pair analysis, robustness |
 | `scripts/run_kinect.sh`, `scripts/run_ntu.sh` | every command used for the reported runs |
@@ -37,7 +38,9 @@ All datasets are public and are not redistributed here.
 
 * **NTU RGB+D 60 / 120**: PYSKL 3D annotations `ntu60_3danno.pkl` and `ntu120_3danno.pkl`
   (https://download.openmmlab.com/mmaction/pyskl/data/nturgbd/) → `data/ntu/`. The first run caches a normalised array
-  and an index file next to them.
+  and an index file next to them. The frozen per-frame experiment additionally uses the 2D pose annotations
+  `ntu60_hrnet.pkl` from the same place (keypoints of a COCO-pre-trained HRNet-w32, released with PoseConv3D);
+  `ntu/build_frozen2d.py` turns them into the per-frame feature cache.
 * **NW-UCLA**: the `all_sqe` release distributed with CTR-GCN → `data/ucla/all_sqe/`.
 * **MSR Action3D, Florence3D, UTKinect-Action3D**: the release of Vemulapalli et al. (CVPR 2014,
   `CV_Action_Recognition_2015/data/*/skeletal_data.mat` and `tr_te_splits.mat`) →
@@ -82,6 +85,23 @@ temporal order, the full CTR-GCN and SGN (three seeds, `ntu/runs/sgn`), LKP brin
 +0.36 points). Without its frame-index embedding SGN is unchanged (88.40 ± 0.15) and LKP still does not help
 (87.87 ± 0.43, `ntu/runs/sgn_notem`): the width-3 temporal convolution and frame differences already supply the order
 information. SGN runs report the last epoch; the official script reports the best test epoch (89.0 in the paper).
+
+Frozen per-frame features (`ntu/runs/frozen`, `analysis/frozen_final.json`). To check that the gain does not depend on
+the Kinect skeletons, the per-frame features are replaced by the 2D keypoints of an external per-frame pose estimator
+(HRNet-w32 pre-trained on COCO, released with PoseConv3D) applied frame by frame to the NTU RGB+D 60 videos and kept
+frozen; the encoder (CTR-GCN-S, all temporal kernels of width 1) leaves the aggregator as the only operation across
+frames. Accuracy of the last epoch, NTU-60 X-Sub, one run, p: exact McNemar test against LKP:
+
+| Aggregator | Accuracy | Params (M) | p vs. LKP |
+|---|---|---|---|
+| GAP | 86.21 | 1.31 | 3e-31 |
+| GAP-MLP | 85.77 | 1.81 | 5e-39 |
+| TPP | 87.80 | 1.81 | 2e-8 |
+| Transformer | 77.39 | 1.82 | < 1e-300 |
+| LKP | 89.11 | 1.81 | – |
+
+With the SGD recipe used everywhere else the transformer aggregator diverges on these features (loss NaN at epoch 12,
+kept as `frozen/ntu60_xsub_hr2d_tf_s1_sgd_diverged`); the value above trains its parameters with AdamW instead.
 
 A second seed of CTR-GCN-S on NTU-60 X-View reached 92.49 with LKP (`spatial/ntu60_xview_j_mkp_tk1_s2`); its GAP
 counterpart diverged (loss NaN at epoch 48, `spatial/ntu60_xview_j_gap_tk1_s2`) and was not repeated, so the table

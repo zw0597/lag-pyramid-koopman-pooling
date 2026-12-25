@@ -48,3 +48,16 @@ python ordered_stats.py
 python reverse_eval.py runs/spatial/ntu60_xsub_j_{gap,mkp}_tk1_s{1,2} runs/spatial/ntu60_xsub_j_{gapmlp,tpp,tf}_tk1_s1 \
   runs/main/ntu60_xsub_j_gap_s1 runs/mainv5/ntu60_xsub_j_mkp_s1
 python reverse_stats.py
+
+# frozen per-frame features (Supplementary Table S6): build the cache from the PoseConv3D 2D annotations, then train
+# the aggregators on top of CTR-GCN-S; the transformer needs AdamW because it diverges with the SGD recipe
+python build_frozen2d.py
+for h in gap gapmlp; do
+  python train_frozen.py --data ntu60 --tag frozen --head $h --seed 1
+done
+for h in tpp mkp; do
+  python train_frozen.py --data ntu60 --tag frozen --head $h --kw '{"stages":[9]}' --seed 1
+done
+python train_frozen.py --data ntu60 --tag frozen --head tf --kw '{"stages":[9]}' --seed 1 --opt adamw --opt_scope head --lr 1e-3 --wd 0.05 --name hlr1e-3
+python frozen_reverse.py runs/frozen/ntu60_xsub_hr2d_{gap,gapmlp,tpp,mkp}_s1 runs/frozen/ntu60_xsub_hr2d_tf_s1_adamw_hlr1e-3
+python frozen_stats.py
