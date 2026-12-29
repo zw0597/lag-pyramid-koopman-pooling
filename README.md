@@ -87,6 +87,11 @@ temporal order, the full CTR-GCN and SGN (three seeds, `ntu/runs/sgn`), LKP brin
 (87.87 ± 0.43, `ntu/runs/sgn_notem`): the width-3 temporal convolution and frame differences already supply the order
 information. SGN runs report the last epoch; the official script reports the best test epoch (89.0 in the paper).
 
+Five-stream ensemble (`ntu/ensemble5.py`, `analysis/ntu60_ensemble5.json`; needs the test logits of the release archives and
+of `ntu/runs/frozen`). The four 3D streams of the ensemble table plus the frame-wise model on frozen 2D keypoints (weight 0.6,
+as for the joint stream), GAP with GAP and LKP with LKP, NTU-60 X-Sub: GAP 94.03, LKP 94.17 (p = 0.34); weights 0.4 / 1.0
+give 93.72 / 94.41 (GAP) and 93.80 / 94.74 (LKP).
+
 Optimiser tuning of the transformer aggregator (`ntu/runs/spatial/*_adamw_*`, `*_sgdhold`, `analysis/tf_tune.json`,
 `ntu/tf_tune_summary.py`). Four of the 20 training subjects (seed 0) are held out, the epoch is chosen on them and the test
 set is used once; the original SGD recipe is run with the same hold-out as a control (Supplementary Table S6):
