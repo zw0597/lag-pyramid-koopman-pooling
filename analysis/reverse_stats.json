@@ -132,6 +132,91 @@
    }
   ]
  },
+ "CTR-GCN-S + gap (AdamW all1e-3)": {
+  "agreement": 94.51689209680355,
+  "partner": 9.178617992177314,
+  "same": 80.1825293350717,
+  "fwd_acc_pairs": 80.52151238591917,
+  "n_pairs": 3835.0,
+  "runs": 1,
+  "per_run": [
+   {
+    "agreement": 94.51689209680355,
+    "partner": 9.178617992177314,
+    "same": 80.1825293350717,
+    "fwd_acc_pairs": 80.52151238591917,
+    "n_pairs": 3835
+   }
+  ]
+ },
+ "CTR-GCN-S + tf (AdamW all1e-3)": {
+  "agreement": 79.30490689634257,
+  "partner": 14.967405475880053,
+  "same": 70.01303780964798,
+  "fwd_acc_pairs": 80.59973924380705,
+  "n_pairs": 3835.0,
+  "runs": 1,
+  "per_run": [
+   {
+    "agreement": 79.30490689634257,
+    "partner": 14.967405475880053,
+    "same": 70.01303780964798,
+    "fwd_acc_pairs": 80.59973924380705,
+    "n_pairs": 3835
+   }
+  ]
+ },
+ "CTR-GCN-S + tf (AdamW hlr1e-3)": {
+  "agreement": 73.02116819312185,
+  "partner": 13.246414602346807,
+  "same": 65.13689700130378,
+  "fwd_acc_pairs": 72.28161668839634,
+  "n_pairs": 3835.0,
+  "runs": 1,
+  "per_run": [
+   {
+    "agreement": 73.02116819312185,
+    "partner": 13.246414602346807,
+    "same": 65.13689700130378,
+    "fwd_acc_pairs": 72.28161668839634,
+    "n_pairs": 3835
+   }
+  ]
+ },
+ "CTR-GCN-S + tf (AdamW hlr1e-4)": {
+  "agreement": 67.19233335355128,
+  "partner": 16.94915254237288,
+  "same": 57.99217731421121,
+  "fwd_acc_pairs": 72.07301173402868,
+  "n_pairs": 3835.0,
+  "runs": 1,
+  "per_run": [
+   {
+    "agreement": 67.19233335355128,
+    "partner": 16.94915254237288,
+    "same": 57.99217731421121,
+    "fwd_acc_pairs": 72.07301173402868,
+    "n_pairs": 3835
+   }
+  ]
+ },
+ "CTR-GCN-S + tf (AdamW hlr3e-4)": {
+  "agreement": 63.8806332261782,
+  "partner": 20.44328552803129,
+  "same": 56.192959582790095,
+  "fwd_acc_pairs": 74.78487614080834,
+  "n_pairs": 3835.0,
+  "runs": 1,
+  "per_run": [
+   {
+    "agreement": 63.8806332261782,
+    "partner": 20.44328552803129,
+    "same": 56.192959582790095,
+    "fwd_acc_pairs": 74.78487614080834,
+    "n_pairs": 3835
+   }
+  ]
+ },
  "frozen + GAP": {
   "agreement": 95.50554982713652,
   "partner": 13.924380704041722,
