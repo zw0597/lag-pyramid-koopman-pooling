@@ -37,6 +37,7 @@ for a, b in (('mkp', 'gap'), ('mkp', 'gapmlp'), ('mkp', 'tpp'), ('mkp', 'tf')):
     if runs[a] and runs[b]:
         n10, n01, p = mcnemar(runs[a], runs[b])
         out[f'lkp_vs_{b}'] = dict(n10=n10, n01=n01, p=p, diff=runs[a]['acc'] - runs[b]['acc'])
+os.makedirs(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'analysis'), exist_ok=True)
 json.dump(out, open(os.path.join(HERE, 'analysis', 'frozen_final.json'), 'w'), indent=1)
 for h, name in HEADS:
     r = runs[h]

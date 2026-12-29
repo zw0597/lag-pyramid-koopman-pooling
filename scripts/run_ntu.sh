@@ -61,3 +61,12 @@ done
 python train_frozen.py --data ntu60 --tag frozen --head tf --kw '{"stages":[9]}' --seed 1 --opt adamw --opt_scope head --lr 1e-3 --wd 0.05 --name hlr1e-3
 python frozen_reverse.py runs/frozen/ntu60_xsub_hr2d_{gap,gapmlp,tpp,mkp}_s1 runs/frozen/ntu60_xsub_hr2d_tf_s1_adamw_hlr1e-3
 python frozen_stats.py
+
+# optimiser tuning of the transformer aggregator (Supplementary Table S6): 4 held-out training subjects, epoch chosen on them
+H="--stream j --tk 1 --workers 0 --tag spatial --data ntu60 --split xsub --seed 1 --val_holdout 4 --select val --eval_every 2"
+python train.py $H --head tf  --kw '{"stages":[9]}' --name sgdhold
+python train.py $H --head gap --name sgdhold
+for lr in 1e-3 3e-4 1e-4; do python train.py $H --head tf --kw '{"stages":[9]}' --opt adamw --opt_scope head --lr $lr --wd 0.05 --name hlr$lr; done
+python train.py $H --head tf  --kw '{"stages":[9]}' --opt adamw --opt_scope all --lr 1e-3 --wd 0.05 --name all1e-3
+python train.py $H --head gap --opt adamw --opt_scope all --lr 1e-3 --wd 0.05 --name all1e-3
+python tf_tune_summary.py

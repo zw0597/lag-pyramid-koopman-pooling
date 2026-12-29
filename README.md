@@ -22,7 +22,8 @@ pyramid grid (for affine latent dynamics).
 | `ntu/sgn.py`, `ntu/train_sgn.py` | SGN (Zhang et al., CVPR 2020) ported from the official implementation, with LKP (`--head mkp`), a parameter-matched MLP (`--head mlp`) and an option without the frame-index embedding (`--notem`); official training recipe |
 | `ntu/train.py`, `ntu_data.py` | NTU RGB+D 60/120 and NW-UCLA training (original CTR-GCN recipe, last-epoch accuracy) |
 | `ntu/early_eval.py`, `early_stats.py`, `early_tex.py` | early recognition (first 10-90% of each test sequence, no retraining; Supplementary Table S4) |
-| `ntu/build_frozen2d.py`, `frozen2d.py`, `train_frozen.py`, `frozen_stats.py`, `frozen_reverse.py` | frozen per-frame features: 2D keypoints of a COCO-pre-trained HRNet (released with PoseConv3D) used without fine-tuning, aggregators trained on top (Supplementary Table S6) |
+| `ntu/tf_tune_summary.py` | optimiser tuning of the transformer aggregator on held-out training subjects (`train.py --opt adamw --val_holdout 4 --select val`; Supplementary Table S6) |
+| `ntu/build_frozen2d.py`, `frozen2d.py`, `train_frozen.py`, `frozen_stats.py`, `frozen_reverse.py` | frozen per-frame features: 2D keypoints of a COCO-pre-trained HRNet (released with PoseConv3D) used without fine-tuning, aggregators trained on top (Supplementary Table S7) |
 | `ntu/reverse_eval.py`, `reverse_stats.py`, `ordered_stats.py` | time-reversal probe (test sequences played backwards; Supplementary Table S5) and statistics of the order-aware controls |
 | `ntu/final_stats.py`, `sgn_stats.py`, `ntu_analysis.py`, `robust_eval.py` | McNemar tests, class-level / reversal-pair analysis, robustness |
 | `scripts/run_kinect.sh`, `scripts/run_ntu.sh` | every command used for the reported runs |
@@ -85,6 +86,22 @@ temporal order, the full CTR-GCN and SGN (three seeds, `ntu/runs/sgn`), LKP brin
 +0.36 points). Without its frame-index embedding SGN is unchanged (88.40 ± 0.15) and LKP still does not help
 (87.87 ± 0.43, `ntu/runs/sgn_notem`): the width-3 temporal convolution and frame differences already supply the order
 information. SGN runs report the last epoch; the official script reports the best test epoch (89.0 in the paper).
+
+Optimiser tuning of the transformer aggregator (`ntu/runs/spatial/*_adamw_*`, `*_sgdhold`, `analysis/tf_tune.json`,
+`ntu/tf_tune_summary.py`). Four of the 20 training subjects (seed 0) are held out, the epoch is chosen on them and the test
+set is used once; the original SGD recipe is run with the same hold-out as a control (Supplementary Table S6):
+
+| Aggregator | Optimiser (lr) | Validation | Test |
+|---|---|---|---|
+| Transformer | SGD, original recipe (0.1) | 74.46 | 78.23 |
+| Transformer | AdamW, aggregator only (1e-3) | 66.18 | 69.40 |
+| Transformer | AdamW, aggregator only (3e-4) | 67.61 | 70.76 |
+| Transformer | AdamW, aggregator only (1e-4) | 63.63 | 66.66 |
+| Transformer | AdamW, whole network (1e-3) | 72.96 | 76.95 |
+| GAP | SGD, original recipe (0.1) | 77.61 | 81.06 |
+| GAP | AdamW, whole network (1e-3) | 74.83 | 79.17 |
+
+No AdamW setting beats the original recipe, and with either optimiser the transformer stays below GAP under the same selection.
 
 Frozen per-frame features (`ntu/runs/frozen`, `analysis/frozen_final.json`). To check that the gain does not depend on
 the Kinect skeletons, the per-frame features are replaced by the 2D keypoints of an external per-frame pose estimator

@@ -1,0 +1,68 @@
+{"data": "ntu60", "split": "xsub", "stream": "j", "head": "tf", "kw": "{\"stages\":[9]}", "tag": "spatial", "epochs": 65, "bs": 64, "lr": 0.0001, "wd": 0.05, "opt": "adamw", "opt_scope": "head", "steps": "35,55", "warm": 5, "T": 64, "ls": 0.0, "seed": 1, "workers": 0, "amp": "none", "compile": 1, "bench": 0, "subset": 1.0, "repeat": 1, "tk": 1, "eval_every": 2, "name": "hlr1e-4", "val_holdout": 4, "select": "val"} params 1827824
+ep 0 loss 5.6156 train_acc 0.0231 lr 1.998e-05 2268s
+ep 1 loss 3.9145 train_acc 0.0719 lr 3.998e-05 2254s val 0.1173
+ep 2 loss 3.3106 train_acc 0.1510 lr 5.998e-05 2301s
+ep 3 loss 2.8449 train_acc 0.2315 lr 7.998e-05 2335s val 0.3087
+ep 4 loss 2.5022 train_acc 0.3040 lr 9.998e-05 2127s
+ep 5 loss 2.2927 train_acc 0.3480 lr 0.0001 2682s val 0.3959
+ep 6 loss 2.1284 train_acc 0.3896 lr 0.0001 2016s
+ep 7 loss 2.0186 train_acc 0.4187 lr 0.0001 2297s val 0.4447
+ep 8 loss 1.9244 train_acc 0.4379 lr 0.0001 2088s
+ep 9 loss 1.8508 train_acc 0.4591 lr 0.0001 2225s val 0.4750
+ep 10 loss 1.7939 train_acc 0.4705 lr 0.0001 2552s
+ep 11 loss 1.7658 train_acc 0.4818 lr 0.0001 10795s val 0.4868
+ep 12 loss 1.7028 train_acc 0.4959 lr 0.0001 3625s
+ep 13 loss 1.6622 train_acc 0.5068 lr 0.0001 25310s val 0.5184
+ep 14 loss 1.6207 train_acc 0.5162 lr 0.0001 6899s
+ep 15 loss 1.5844 train_acc 0.5260 lr 0.0001 3092s val 0.5338
+ep 16 loss 1.5482 train_acc 0.5388 lr 0.0001 2280s
+ep 17 loss 1.5263 train_acc 0.5406 lr 0.0001 2155s val 0.5418
+ep 18 loss 1.4871 train_acc 0.5529 lr 0.0001 2160s
+ep 19 loss 1.4617 train_acc 0.5636 lr 0.0001 2107s val 0.5424
+ep 20 loss 1.4369 train_acc 0.5671 lr 0.0001 2194s
+ep 21 loss 1.4116 train_acc 0.5729 lr 0.0001 2276s val 0.5601
+ep 22 loss 1.3960 train_acc 0.5756 lr 0.0001 2292s
+ep 23 loss 1.3767 train_acc 0.5853 lr 0.0001 2257s val 0.5718
+ep 24 loss 1.3553 train_acc 0.5901 lr 0.0001 2260s
+ep 25 loss 1.3369 train_acc 0.5953 lr 0.0001 2282s val 0.5845
+ep 26 loss 1.3334 train_acc 0.5966 lr 0.0001 2182s
+ep 27 loss 1.3094 train_acc 0.6008 lr 0.0001 2164s val 0.5852
+ep 28 loss 1.3032 train_acc 0.6048 lr 0.0001 2065s
+ep 29 loss 1.2647 train_acc 0.6167 lr 0.0001 1978s val 0.5930
+ep 30 loss 1.2611 train_acc 0.6173 lr 0.0001 3531s
+ep 31 loss 1.2383 train_acc 0.6246 lr 0.0001 3764s val 0.6115
+ep 32 loss 1.2414 train_acc 0.6212 lr 0.0001 6126s
+ep 33 loss 1.2134 train_acc 0.6286 lr 0.0001 2906s val 0.6131
+ep 34 loss 1.2039 train_acc 0.6328 lr 0.0001 3073s
+ep 35 loss 1.1349 train_acc 0.6533 lr 1e-05 16609s val 0.6261
+ep 36 loss 1.1265 train_acc 0.6569 lr 1e-05 2407s
+ep 37 loss 1.1103 train_acc 0.6629 lr 1e-05 3475s val 0.6313
+ep 38 loss 1.1076 train_acc 0.6636 lr 1e-05 2252s
+ep 39 loss 1.1118 train_acc 0.6602 lr 1e-05 2254s val 0.6275
+ep 40 loss 1.1110 train_acc 0.6631 lr 1e-05 2197s
+ep 41 loss 1.1071 train_acc 0.6650 lr 1e-05 2146s val 0.6280
+ep 42 loss 1.0941 train_acc 0.6646 lr 1e-05 2088s
+ep 43 loss 1.0986 train_acc 0.6648 lr 1e-05 2104s val 0.6309
+ep 44 loss 1.1041 train_acc 0.6641 lr 1e-05 2105s
+ep 45 loss 1.0994 train_acc 0.6639 lr 1e-05 2146s val 0.6300
+ep 46 loss 1.0921 train_acc 0.6668 lr 1e-05 2160s
+ep 47 loss 1.0845 train_acc 0.6682 lr 1e-05 2145s val 0.6325
+ep 48 loss 1.0878 train_acc 0.6677 lr 1e-05 2836s
+ep 49 loss 1.0855 train_acc 0.6669 lr 1e-05 12875s val 0.6320
+ep 50 loss 1.0902 train_acc 0.6681 lr 1e-05 2632s
+ep 51 loss 1.0831 train_acc 0.6688 lr 1e-05 2558s val 0.6320
+ep 52 loss 1.0846 train_acc 0.6702 lr 1e-05 4659s
+ep 53 loss 1.0846 train_acc 0.6672 lr 1e-05 3283s val 0.6285
+ep 54 loss 1.0764 train_acc 0.6708 lr 1e-05 1744s
+ep 55 loss 1.0672 train_acc 0.6752 lr 1e-06 660s val 0.6343
+ep 56 loss 1.0678 train_acc 0.6726 lr 1e-06 726s val 0.6357
+ep 57 loss 1.0613 train_acc 0.6756 lr 1e-06 724s val 0.6324
+ep 58 loss 1.0687 train_acc 0.6765 lr 1e-06 742s val 0.6343
+ep 59 loss 1.0720 train_acc 0.6720 lr 1e-06 714s val 0.6354
+ep 60 loss 1.0667 train_acc 0.6738 lr 1e-06 735s val 0.6324
+ep 61 loss 1.0714 train_acc 0.6719 lr 1e-06 2906s val 0.6356
+ep 62 loss 1.0729 train_acc 0.6743 lr 1e-06 652s val 0.6363
+ep 63 loss 1.0630 train_acc 0.6772 lr 1e-06 18533s val 0.6347
+ep 64 loss 1.0610 train_acc 0.6759 lr 1e-06 1201s val 0.6358
+selected epoch 62 (validation 0.6363)
+FINAL 0.6666 best 0.0000 67.94h
